@@ -1,0 +1,27 @@
+{
+  "name": "sharepoint-typescript",
+  "version": "1.0.0",
+  "description": "TypeScript reference application for downloading files from SharePoint",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "build": "tsc",
+    "run:prod": "node dist/index.js"
+  },
+  "keywords": [
+    "sharepoint",
+    "typescript",
+    "microsoft-graph"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@azure/msal-node": "^2.16.2",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.3"
+  }
+}
