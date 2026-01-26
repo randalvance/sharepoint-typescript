@@ -29,10 +29,19 @@ async function main(): Promise<void> {
 
     console.log('\nSuccess! File downloaded to:', downloadedPath);
   } catch (error) {
-    console.error(
-      '\nError:',
-      error instanceof Error ? error.message : error
-    );
+    console.error('\nError:', error instanceof Error ? error.message : error);
+
+    // Log additional details for Graph API errors
+    if (error instanceof Error) {
+      const graphError = error as any;
+      if (graphError.statusCode) {
+        console.error('Status:', graphError.statusCode);
+      }
+      if (graphError.code) {
+        console.error('Code:', graphError.code);
+      }
+    }
+
     process.exit(1);
   }
 }

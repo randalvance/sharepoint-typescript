@@ -21,29 +21,22 @@ export class SharePointService {
 
     console.log(`Looking for file: ${filePath} in site: ${siteId}`);
 
-    // Get the file metadata to retrieve download URL
+    // Get the file metadata
     const driveItem = await this.graphClient
       .api(`/sites/${siteId}/drive/root:${filePath}`)
-      .select('id,name,@microsoft.graph.downloadUrl')
+      .select('id,name')
       .get();
 
     const fileName = driveItem.name;
-    const downloadUrl = driveItem['@microsoft.graph.downloadUrl'];
-
-    if (!downloadUrl) {
-      throw new Error('Download URL not available for this file');
-    }
-
     console.log(`Downloading: ${fileName}`);
 
-    // Download the file using the pre-authenticated URL
-    const response = await fetch(downloadUrl);
+    // Download file content directly using the /content endpoint
+    const response = await this.graphClient
+      .api(`/sites/${siteId}/drive/root:${filePath}:/content`)
+      .responseType('arraybuffer' as any)
+      .get();
 
-    if (!response.ok) {
-      throw new Error(`Download failed: ${response.statusText}`);
-    }
-
-    const buffer = Buffer.from(await response.arrayBuffer());
+    const buffer = Buffer.from(response);
 
     // Ensure download directory exists
     if (!fs.existsSync(this.config.downloadPath)) {
